@@ -1,0 +1,41 @@
+<p class="logs-main-title">Журнал действий</p>
+
+<section class="logs-main-frame" aria-label="Журнал действий">
+	@if (errorMessage(); as error) {
+		<p class="logs-error">{{ error }}</p>
+	}
+
+	<div class="logs-main-table-wrap">
+		<nz-table [nzData]="logs()" [nzFrontPagination]="false" [nzShowPagination]="false" [nzLoading]="isLoading()" nzSize="middle">
+			<thead>
+				<tr>
+					<th>ID</th>
+					<th>Дата и время</th>
+					<th>Пользователь</th>
+					<th>Действие</th>
+					<th>Детали</th>
+				</tr>
+			</thead>
+			<tbody>
+				@for (log of logs(); track log.id) {
+					<tr>
+						<td class="data-cell">{{ log.id }}</td>
+						<td class="data-cell">{{ log.dateTime }}</td>
+						<td class="data-cell">{{ log.user }}</td>
+						<td class="data-cell">{{ log.action }}</td>
+						<td class="data-cell">{{ log.details }}</td>
+					</tr>
+				}
+			</tbody>
+		</nz-table>
+
+		<nz-pagination
+			class="logs-pagination"
+			[nzPageIndex]="pageIndex()"
+			[nzPageSize]="pageSize"
+			[nzTotal]="total()"
+			[nzShowSizeChanger]="false"
+			(nzPageIndexChange)="onPageIndexChange($event)"
+		></nz-pagination>
+	</div>
+</section>

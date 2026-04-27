@@ -1,0 +1,44 @@
+<div class="modal-backdrop" (click)="close()">
+  <div
+    class="modal-card"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="renew-subscription-title"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="modal-header">
+      <h2 id="renew-subscription-title" class="modal-title">Выберите план продления</h2>
+      <button class="close-button" type="button" aria-label="Закрыть" (click)="close()">
+        <span nz-icon nzType="close" nzTheme="outline"></span>
+      </button>
+    </div>
+
+    <div class="plans-grid" role="radiogroup" aria-label="Планы продления">
+      @for (plan of plans(); track plan.months; let i = $index) {
+        <button
+          type="button"
+          class="plan-card"
+          role="radio"
+          [attr.aria-checked]="selectedPlanIndex() === i"
+          [class.plan-card--selected]="selectedPlanIndex() === i"
+          (click)="selectPlan(i)"
+        >
+          <div class="plan-months">{{ plan.label }}</div>
+          <div class="plan-price">{{ formatPrice(plan.price) }}</div>
+          <div class="plan-description">{{ plan.description }}</div>
+        </button>
+      }
+    </div>
+
+    <div class="actions-row">
+      <button
+        type="button"
+        class="renew-action-button"
+        [disabled]="selectedPlanIndex() === null"
+        (click)="renew()"
+      >
+        Продлить
+      </button>
+    </div>
+  </div>
+</div>

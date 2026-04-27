@@ -1,0 +1,99 @@
+<div class="modal-backdrop" (click)="close()">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="create-trainer-title" (click)="$event.stopPropagation()">
+    <button type="button" class="close-btn" aria-label="Закрыть" (click)="close()">
+      <span nz-icon nzType="close" nzTheme="outline"></span>
+    </button>
+
+    <h2 id="create-trainer-title" class="modal-title">Создать тренера</h2>
+
+    <form nz-form [formGroup]="form" nzLayout="vertical" (ngSubmit)="submit()">
+      <nz-form-item>
+        <nz-form-label nzRequired>Логин:</nz-form-label>
+        <nz-form-control nzErrorTip="Логин обязателен">
+          <input nz-input formControlName="login" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label nzRequired>Пароль:</nz-form-label>
+        <nz-form-control nzErrorTip="Пароль обязателен">
+          <input nz-input type="password" formControlName="password" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label nzRequired>Имя:</nz-form-label>
+        <nz-form-control nzErrorTip="Имя обязательно">
+          <input nz-input formControlName="firstName" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label nzRequired>Фамилия:</nz-form-label>
+        <nz-form-control nzErrorTip="Фамилия обязательна">
+          <input nz-input formControlName="lastName" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label nzRequired>Телефон:</nz-form-label>
+        <nz-form-control nzErrorTip="Телефон обязателен">
+          <input nz-input formControlName="phone" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label>Фото:</nz-form-label>
+        <nz-form-control>
+          @if (photoPreview(); as preview) {
+            <img class="trainer-photo-preview" [src]="preview" alt="Фото тренера" />
+          }
+          <div class="photo-actions">
+            <label class="photo-upload-btn">
+              Выбрать фото
+              <input type="file" accept="image/*" (change)="onPhotoSelected($event)" />
+            </label>
+            <button nz-button nzType="default" type="button" (click)="clearPhoto()">Удалить фото</button>
+          </div>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label nzRequired>Специализация:</nz-form-label>
+        <nz-form-control nzErrorTip="Специализация обязательна">
+          <input nz-input formControlName="specialization" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label nzRequired>Опыт (лет):</nz-form-label>
+        <nz-form-control nzErrorTip="Укажите корректный опыт">
+          <nz-input-number [nzMin]="0" [nzStep]="1" formControlName="experienceYears"></nz-input-number>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label nzRequired>Биография:</nz-form-label>
+        <nz-form-control nzErrorTip="Биография обязательна">
+          <textarea nz-input formControlName="bio" [rows]="3"></textarea>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label nzRequired>Достижения:</nz-form-label>
+        <nz-form-control nzErrorTip="Достижения обязательны">
+          <textarea nz-input formControlName="achievements" [rows]="3"></textarea>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label nzRequired>Рейтинг (0-5):</nz-form-label>
+        <nz-form-control nzErrorTip="Укажите рейтинг от 0 до 5">
+          <nz-input-number [nzMin]="0" [nzMax]="5" [nzStep]="0.1" formControlName="rating"></nz-input-number>
+        </nz-form-control>
+      </nz-form-item>
+
+      <button nz-button nzType="primary" nzBlock type="submit">Создать тренера</button>
+    </form>
+  </div>
+</div>

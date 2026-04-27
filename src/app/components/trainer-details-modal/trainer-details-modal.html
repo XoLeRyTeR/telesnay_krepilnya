@@ -1,0 +1,75 @@
+<div class="modal-backdrop" (click)="close()">
+  <section
+    class="modal-card"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="trainer-details-title"
+    (click)="$event.stopPropagation()"
+  >
+    <button class="close-button" type="button" aria-label="Закрыть" (click)="close()">
+      <span nz-icon nzType="close" nzTheme="outline"></span>
+    </button>
+
+    <div class="modal-content">
+      <img
+        class="trainer-photo"
+        [src]="trainer().photo"
+        [alt]="trainer().name"
+        width="392"
+        height="577"
+      />
+
+      <div class="trainer-info">
+        <div class="name-row">
+          <h2 id="trainer-details-title" class="trainer-name">{{ trainer().name }}</h2>
+          <span class="trainer-rating">
+            <span nz-icon nzType="star" nzTheme="fill"></span>
+            {{ trainer().grade }}
+          </span>
+        </div>
+
+        <span class="training-type">{{ trainer().special }}</span>
+
+        <p class="section-title">Опыт работы: {{ trainer().experience }} лет</p>
+
+        <p class="section-title">О тренере:</p>
+        <p class="section-text">{{ trainer().about }}</p>
+
+        <p class="section-title">Достижения:</p>
+        <p class="section-text">{{ trainer().achievements }}</p>
+
+        <button class="consult-button" type="button" (click)="requestConsultation()">
+          Записаться на консультацию
+        </button>
+      </div>
+    </div>
+
+    @if (consultationModalOpen()) {
+      <div class="consultation-modal-backdrop" (click)="closeConsultationModal()">
+        <section
+          class="consultation-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="consultation-modal-title"
+          (click)="$event.stopPropagation()"
+        >
+          <h3 id="consultation-modal-title" class="consultation-modal-title">Опишите ваши тренировочные цели</h3>
+
+          <textarea
+            class="consultation-goals-input"
+            rows="5"
+            placeholder="Например: набрать мышечную массу, снизить вес, улучшить выносливость"
+            [value]="consultationGoals()"
+            (input)="updateConsultationGoals($any($event.target).value)"
+          ></textarea>
+
+          <div class="consultation-actions">
+            <button type="button" class="consultation-submit-button" [disabled]="!canSubmitConsultation()" (click)="submitConsultation()">
+              Записаться
+            </button>
+          </div>
+        </section>
+      </div>
+    }
+  </section>
+</div>

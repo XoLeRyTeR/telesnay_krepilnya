@@ -1,0 +1,84 @@
+<div class="page-container">
+  <h1 class="page-title">Главная</h1>
+
+  <app-loading *ngIf="isLoading()"></app-loading>
+
+  <div *ngIf="!isLoading()">
+    <div *ngIf="errorMessage()" class="card-error">{{ errorMessage() }}</div>
+
+    <div class="cards-row">
+      <div class="subscription-card">
+      <div class="card-header">Мой абонемент</div>
+
+      <div class="card-section-label">Оставшееся время абонемента:</div>
+
+      <div class="card-info-row">
+        
+
+        <div class="info-item">
+          <span class="info-label">Дата окончания:</span>
+          <span class="info-value">
+            <span nz-icon nzType="calendar" nzTheme="outline"></span>
+            {{ subscriptionEndAt() ? (subscriptionEndAt() | date: 'dd.MM.yyyy') : 'Нет данных' }}
+          </span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Длительность:</span>
+          <span class="info-value">
+            <span nz-icon nzType="clock-circle" nzTheme="outline"></span>
+            {{ subscriptionDaysLeft() !== null ? subscriptionDaysLeft() + ' дн.' : 'Нет данных' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="card-action">
+        <button nz-button nzType="primary" class="renew-button" (click)="openRenewModal()">Продлить абонемент</button>
+      </div>
+    </div>
+
+    <div class="trainer-card">
+      <div class="card-header">Мой тренер</div>
+
+      <div class="trainer-body">
+        <div class="trainer-info">
+          <div class="trainer-name-row">
+            <span class="trainer-name">{{ trainer()?.name ?? 'Тренер не назначен' }}</span>
+            @if (trainer()) {
+              <span class="trainer-rating">
+                <span nz-icon nzType="star" nzTheme="fill" class="star-icon"></span>
+                {{ trainer()?.rating }}
+              </span>
+            }
+          </div>
+
+          <div class="trainer-detail trainer-detail--muted">{{ trainer()?.specialization ?? 'Нет данных' }}</div>
+
+          <div class="trainer-detail">
+            <span nz-icon nzType="user" nzTheme="outline"></span>
+            @if (trainer()) {
+              Опыт: {{ trainer()?.experienceYears }} лет
+            } @else {
+              Опыт: Нет данных
+            }
+          </div>
+
+          <div class="trainer-detail trainer-detail--muted">
+            {{ trainer()?.bio ?? 'Информация о тренере отсутствует' }}
+          </div>
+
+        </div>
+
+        <img class="trainer-image" [src]="trainer()?.photo ?? 'assets/images/spartak.png'" alt="Тренер" />
+      </div>
+    </div>
+  </div>
+  </div>
+
+  @if (isRenewModalOpen()) {
+    <app-renew-subscription-modal
+      (closed)="closeRenewModal()"
+      (renewed)="submitRenewal($event)"
+    ></app-renew-subscription-modal>
+  }
+</div>

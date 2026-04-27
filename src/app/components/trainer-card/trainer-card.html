@@ -1,0 +1,19 @@
+<div class="card">
+  <img class="card-photo" [src]="photo" [alt]="name" />
+  <div class="card-body">
+    <div class="name-row">
+      <span class="card-name">{{ name }}</span>
+      <span class="card-grade">
+        <span nz-icon nzType="star" nzTheme="fill"></span>
+        {{ grade }}
+      </span>
+    </div>
+    <span class="card-special">{{ special }}</span>
+    <div class="experience-row">
+      <span nz-icon nzType="user" nzTheme="outline"></span>
+      <span class="card-experience">Опыт: {{ experience }} лет</span>
+    </div>
+    <span class="card-about">{{ about }}</span>
+    <button nz-button nzType="primary" class="card-btn" (click)="detailsRequested.emit()">Подробнее</button>
+  </div>
+</div>

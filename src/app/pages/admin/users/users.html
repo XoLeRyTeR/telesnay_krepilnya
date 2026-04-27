@@ -1,0 +1,56 @@
+<p class="users-main-title">Клиенты</p>
+
+<section class="users-main-frame" aria-label="Таблица клиентов">
+	@if (errorMessage(); as error) {
+		<p class="users-error">{{ error }}</p>
+	}
+
+	<div class="users-main-table-wrap">
+		<nz-table [nzData]="users()" [nzFrontPagination]="false" [nzShowPagination]="false" [nzLoading]="isLoading()" nzSize="middle">
+			<thead>
+				<tr>
+					<th>Имя</th>
+					<th>Фамилия</th>
+					<th>Телефон</th>
+					<th>Email</th>
+					<th>subscription_end_at</th>
+					<th>Тренер</th>
+					<th>Действия</th>
+				</tr>
+			</thead>
+			<tbody>
+				@for (user of users(); track user.id) {
+					<tr>
+						<td class="data-cell">{{ user.firstName }}</td>
+						<td class="data-cell">{{ user.lastName }}</td>
+						<td class="data-cell">{{ user.phone }}</td>
+						<td class="data-cell">{{ user.email }}</td>
+						<td class="data-cell">{{ user.subscriptionEndAt || '-' }}</td>
+						<td class="data-cell">{{ user.trainerFullName }}</td>
+						<td>
+							<div class="actions">
+								<button nz-button nzType="link" class="action-btn edit-btn" type="button" (click)="openEditModal(user)">
+									<span nz-icon nzType="form" nzTheme="outline"></span>
+									Изменить
+								</button>
+							</div>
+						</td>
+					</tr>
+				}
+			</tbody>
+		</nz-table>
+
+		<nz-pagination
+			class="users-pagination"
+			[nzPageIndex]="pageIndex()"
+			[nzPageSize]="pageSize"
+			[nzTotal]="total()"
+			[nzShowSizeChanger]="false"
+			(nzPageIndexChange)="onPageIndexChange($event)"
+		></nz-pagination>
+	</div>
+</section>
+
+@if (editingUser(); as user) {
+	<app-edit-user-modal [user]="user" (closed)="closeEditModal()" (saved)="saveUserChanges($event)" />
+}

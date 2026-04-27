@@ -1,0 +1,9 @@
+<article class="training-card" aria-label="Описание тренировки">
+  <nz-avatar nzIcon="user" [nzSize]="64" class="avatar" />
+
+  <div class="training-info">
+    <p class="training-title">{{ time() }} - Тренировка {{ durationMinutes() }} минут</p>
+    <p class="trainer-name">{{ trainerFullName() }}</p>
+    <p class="training-description">{{ description() }}</p>
+  </div>
+</article>

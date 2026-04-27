@@ -1,0 +1,49 @@
+:host {
+  display: block;
+}
+
+.training-card {
+  display: flex;
+  align-items: flex-start;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.avatar {
+  flex-shrink: 0;
+}
+
+.training-info {
+  margin-left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.training-title,
+.trainer-name,
+.training-description {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  line-height: 1.4;
+}
+
+.training-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.9);
+}
+
+.trainer-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.training-description {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.9);
+}

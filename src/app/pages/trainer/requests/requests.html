@@ -1,0 +1,22 @@
+<p class="requests-title">Запросы на консультацию</p>
+
+<section class="requests-page" aria-label="Заявки клиентов">
+	@if (isLoading()) {
+		<app-loading />
+	} @else if (requests().length === 0) {
+		<app-empty />
+	} @else {
+		@for (request of requests(); track request.id) {
+			<app-request-card
+				[requestId]="request.id"
+				[fullName]="request.fullName"
+				[createdAt]="request.createdAt"
+				[email]="request.email"
+				[phone]="request.phone"
+				[message]="request.message"
+				(approved)="onApproveRequest($event)"
+				(rejected)="onRejectRequest($event)"
+			/>
+		}
+	}
+</section>

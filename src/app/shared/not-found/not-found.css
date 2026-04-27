@@ -1,0 +1,8 @@
+.not-found-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+  background-color: #f0f2f5; /* Опционально: легкий фон для всей страницы */
+}

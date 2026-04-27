@@ -1,0 +1,137 @@
+.settings-frame {
+	margin: 12px 0 0 6px;
+	border: 1px solid #d9d9d9;
+	border-radius: 8px;
+	background: #ffffff;
+	overflow: hidden;
+}
+
+.settings-header {
+	padding: 16px 24px;
+	border-bottom: 1px solid #f0f0f0;
+}
+
+.settings-title {
+	margin: 0;
+	font-family: 'Roboto', sans-serif;
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.2;
+	color: rgba(0, 0, 0, 0.88);
+}
+
+.settings-content {
+	padding: 28px 28px 26px;
+}
+
+.settings-error,
+.settings-success {
+	margin: 0 0 16px;
+	padding: 10px 12px;
+	border-radius: 8px;
+	font-family: 'Roboto', sans-serif;
+	font-size: 14px;
+	line-height: 1.3;
+}
+
+.settings-error {
+	color: #cf1322;
+	background: #fff1f0;
+	border: 1px solid #ffccc7;
+}
+
+.settings-success {
+	color: #135200;
+	background: #f6ffed;
+	border: 1px solid #b7eb8f;
+}
+
+.plans-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 26px;
+}
+
+.plan-card {
+	border: 1px solid #d9d9d9;
+	border-radius: 8px;
+	padding: 24px 26px 28px;
+	box-sizing: border-box;
+}
+
+.plan-card--base {
+	background: #ffffff;
+}
+
+.plan-card--popular {
+	border: 2px solid #1890ff;
+	background: #e6f4ff;
+}
+
+.plan-card--max {
+	border: 2px solid #52c41a;
+	background: #ffffff;
+}
+
+.plan-title {
+	margin: 0;
+	text-align: center;
+	font-family: 'Roboto', sans-serif;
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.2;
+	color: rgba(0, 0, 0, 0.88);
+}
+
+.plan-subtitle {
+	margin: 8px 0 22px;
+	text-align: center;
+	font-family: 'Roboto', sans-serif;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 1.2;
+	color: rgba(0, 0, 0, 0.45);
+}
+
+.price-label {
+	display: block;
+	margin-bottom: 8px;
+	font-family: 'Roboto', sans-serif;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.25;
+	color: rgba(0, 0, 0, 0.88);
+}
+
+.required-star {
+	color: #ff4d4f;
+	margin-right: 2px;
+}
+
+.monthly-price {
+	margin: 28px 0 0;
+	text-align: center;
+	font-family: 'Roboto', sans-serif;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 1.2;
+	color: rgba(0, 0, 0, 0.45);
+}
+
+.save-btn {
+	margin-top: 44px;
+	height: 44px;
+	border-radius: 10px;
+	font-family: 'Roboto', sans-serif;
+	font-size: 16px;
+	font-weight: 400;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+@media (max-width: 1300px) {
+	.plans-grid {
+		grid-template-columns: 1fr;
+	}
+}

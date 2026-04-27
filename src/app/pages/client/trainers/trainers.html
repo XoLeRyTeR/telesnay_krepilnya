@@ -1,0 +1,41 @@
+<div class="page-container">
+  @if (toastMessage()) {
+    <div class="toast" [class.toast--error]="toastType() === 'error'">{{ toastMessage() }}</div>
+  }
+
+  <h1 class="page-title">Выбор тренеров</h1>
+
+  @if (isLoading()) {
+    <app-loading></app-loading>
+  }
+
+  @if (!isLoading()) {
+    @if (trainers().length === 0) {
+      <app-empty></app-empty>
+    }
+
+    @if (trainers().length > 0) {
+      <div class="cards-row">
+        @for (trainer of trainers(); track trainer.name) {
+          <app-trainer-card
+            [photo]="trainer.photo"
+            [grade]="trainer.grade"
+            [name]="trainer.name"
+            [special]="trainer.special"
+            [experience]="trainer.experience"
+            [about]="trainer.about"
+            (detailsRequested)="openTrainerDetails(trainer)"
+          />
+        }
+      </div>
+    }
+  }
+
+  @if (selectedTrainer(); as trainer) {
+    <app-trainer-details-modal
+      [trainer]="trainer"
+      (closed)="closeTrainerDetails()"
+      (consultationRequested)="requestConsultation($event)"
+    ></app-trainer-details-modal>
+  }
+</div>

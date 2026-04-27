@@ -1,0 +1,83 @@
+.trainer-main-frame {
+	margin-top: 24px;
+	margin-left: 24px;
+	border: 1px solid #d9d9d9;
+	border-radius: 8px;
+	background-color: #ffffff;
+	overflow: hidden;
+}
+
+.trainer-main-title {
+	margin: 24px 0 12px 24px;
+	padding: 0;
+	font-family: 'Roboto', sans-serif;
+	font-size: 24px;
+	font-weight: 400;
+	line-height: 24px;
+	color: #00000c;
+    font-weight: 700;
+}
+
+.trainer-main-table-wrap {
+	margin-top: 0;
+	padding: 0 24px 24px;
+}
+
+:host ::ng-deep .trainer-main-table-wrap .ant-table-thead > tr > th {
+	font-family: 'Roboto', sans-serif;
+	font-size: 14px;
+	font-weight: 600;
+	color:  #00000c;
+}
+
+:host ::ng-deep .trainer-main-table-wrap .ant-table-tbody > tr > td.data-cell {
+	font-family: 'Roboto', sans-serif;
+	font-size: 14px;
+	font-weight: 400;
+	color: #00000c;
+}
+
+.actions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	white-space: nowrap;
+}
+
+.action-btn {
+	padding: 0;
+	height: auto;
+	display: inline-flex;
+	align-items: center;
+	gap: 0px;
+	font-family: 'Roboto', sans-serif;
+	font-size: 14px;
+	font-weight: 400;
+	color: #1677ff;
+}
+
+.delete-btn {
+	color: #ff4d4f !important;
+}
+
+.delete-btn:hover,
+.delete-btn:focus,
+.delete-btn:active {
+	color: #1677ff !important;
+}
+
+.add-btn .anticon {
+	color: #1677ff !important;
+}
+
+.delete-btn .anticon {
+	color: #ff4d4f !important;
+}
+
+.trainer-main-error {
+	margin: 12px 24px 0;
+	color: #cf1322;
+	font-family: 'Roboto', sans-serif;
+	font-size: 14px;
+	font-weight: 500;
+}

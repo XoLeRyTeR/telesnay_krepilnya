@@ -1,0 +1,46 @@
+<section class="settings-frame" aria-label="Настройки цен подписок">
+	<div class="settings-header">
+		<h1 class="settings-title">Настройки цен подписок</h1>
+	</div>
+
+	<form class="settings-content" [formGroup]="form" (ngSubmit)="saveChanges()">
+		@if (errorMessage(); as error) {
+			<p class="settings-error">{{ error }}</p>
+		}
+
+		@if (successMessage(); as success) {
+			<p class="settings-success">{{ success }}</p>
+		}
+
+		<div class="plans-grid">
+			@for (plan of plans; track plan.controlName) {
+				<article class="plan-card" [class]="'plan-card ' + plan.themeClass">
+					<h2 class="plan-title">{{ plan.title }}</h2>
+					<p class="plan-subtitle">{{ plan.subtitle }}</p>
+
+					<label class="price-label" [for]="plan.controlName">
+						<span class="required-star">*</span>
+						Цена (₽)
+					</label>
+					<input
+						nz-input
+						[id]="plan.controlName"
+						[formControlName]="plan.controlName"
+						[disabled]="isLoading() || isSaving()"
+					/>
+
+					<p class="monthly-price">{{ formatMonthlyPrice(plan.controlName, plan.months) }}</p>
+				</article>
+			}
+		</div>
+
+		<button nz-button nzType="primary" class="save-btn" type="submit" [disabled]="isLoading() || isSaving()">
+			<span nz-icon nzType="form" nzTheme="outline"></span>
+			@if (isSaving()) {
+				Сохранение...
+			} @else {
+				Сохранить изменения
+			}
+		</button>
+	</form>
+</section>

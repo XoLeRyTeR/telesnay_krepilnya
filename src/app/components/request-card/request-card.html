@@ -1,0 +1,38 @@
+<article class="request-card" aria-label="Запрос клиента">
+  <div class="request-content">
+    <nz-avatar nzIcon="user" [nzSize]="64" class="avatar" />
+
+    <div class="request-main">
+      <div class="header-row">
+        <h3 class="name">{{ fullName() }}</h3>
+        <span class="date-chip">{{ createdAt() }}</span>
+      </div>
+
+      <p class="meta-row">
+        <span class="meta-label">Email: </span>
+        <span class="meta-value">{{ email() }}</span>
+      </p>
+      <p class="meta-row">
+        <span class="meta-label">Телефон: </span>
+        <span class="meta-value">{{ phone() }}</span>
+      </p>
+
+      <div class="message-block">
+        <p class="message-title">Сообщение:</p>
+        <p class="message-text">{{ message() }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions" aria-label="Действия по заявке">
+    <button nz-button nzType="primary" type="button" class="approve-btn" (click)="onApprove()">
+      <span nz-icon nzType="check" nzTheme="outline"></span>
+      Добавить клиента
+    </button>
+
+    <button nz-button nzType="default" type="button" class="reject-btn" (click)="onReject()">
+      <span nz-icon nzType="close" nzTheme="outline"></span>
+      Отклонить
+    </button>
+  </div>
+</article>

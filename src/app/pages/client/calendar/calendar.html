@@ -1,0 +1,47 @@
+<div class="page-container">
+  <h1 class="page-title">Календарь тренировок</h1>
+
+  @if (isLoading()) {
+    <app-loading></app-loading>
+  } @else {
+    <div class="calendar-layout">
+      <nz-calendar
+        class="calendar-widget"
+        nzMode="month"
+        [nzDateCell]="dateCellTpl"
+        (nzSelectChange)="onDateSelect($event)"
+      ></nz-calendar>
+      <ng-template #dateCellTpl let-date>
+        @if (trainingTimeMarksForDate(date).length > 0) {
+          <ul class="calendar-day-marks" aria-label="Тренировки в этот день">
+            @for (time of trainingTimeMarksForDate(date); track $index) {
+              <li class="calendar-day-mark">{{ time }}</li>
+            }
+          </ul>
+        }
+      </ng-template>
+      <div class="trainings-panel">
+        <div class="trainings-header">
+          <span class="trainings-title">Тренировки на {{ formattedDate() }}</span>
+        </div>
+        <div class="trainings-divider"></div>
+        @if (trainingsForSelectedDate().length === 0) {
+          <div class="trainings-empty">
+            <span class="trainings-empty-text">Нет запланированных тренировок</span>
+          </div>
+        } @else {
+          <div class="trainings-list">
+            @for (training of trainingsForSelectedDate(); track training.key) {
+              <app-training-description-card
+                [time]="training.time"
+                [durationMinutes]="training.durationMinutes"
+                [trainerFullName]="training.trainerFullName"
+                [description]="training.description"
+              ></app-training-description-card>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

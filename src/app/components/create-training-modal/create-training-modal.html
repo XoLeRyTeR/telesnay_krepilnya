@@ -1,0 +1,36 @@
+<div class="modal-backdrop" (click)="closed.emit()">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="create-training-title" (click)="$event.stopPropagation()">
+    <h2 id="create-training-title" class="modal-title">Создание тренировки</h2>
+
+    <form nz-form [formGroup]="form" nzLayout="vertical" (ngSubmit)="submit()">
+      <nz-form-item>
+        <nz-form-label nzRequired>Выберите дату и время:</nz-form-label>
+        <nz-form-control nzErrorTip="Дата и время обязательны">
+          <nz-date-picker
+            nzShowTime
+            nzFormat="dd.MM.yyyy HH:mm"
+            [nzPlaceHolder]="'Выберите дату и время'"
+            formControlName="dateTime"
+            class="w-full"
+          />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label nzRequired>Введите время в минутах:</nz-form-label>
+        <nz-form-control nzErrorTip="Укажите количество минут">
+          <input nz-input type="number" formControlName="durationMinutes" placeholder="60" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label>Введите описание:</nz-form-label>
+        <nz-form-control>
+          <textarea nz-input formControlName="description" [rows]="4" placeholder="Описание тренировки"></textarea>
+        </nz-form-control>
+      </nz-form-item>
+
+      <button nz-button nzType="primary" nzBlock type="submit">Добавить тренировку</button>
+    </form>
+  </div>
+</div>

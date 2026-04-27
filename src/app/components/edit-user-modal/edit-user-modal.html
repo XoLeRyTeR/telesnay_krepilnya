@@ -1,0 +1,55 @@
+<div class="modal-backdrop" (click)="close()">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="edit-user-title" (click)="$event.stopPropagation()">
+    <button type="button" class="close-btn" aria-label="Закрыть" (click)="close()">
+      <span nz-icon nzType="close" nzTheme="outline"></span>
+    </button>
+
+    <h2 id="edit-user-title" class="modal-title">Редактировать</h2>
+
+    <form nz-form [formGroup]="form" nzLayout="vertical" (ngSubmit)="submit()">
+      <nz-form-item>
+        <nz-form-label nzRequired>Введите имя:</nz-form-label>
+        <nz-form-control nzErrorTip="Имя обязательно">
+          <input nz-input formControlName="firstName" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label nzRequired>Введите фамилию:</nz-form-label>
+        <nz-form-control nzErrorTip="Фамилия обязательна">
+          <input nz-input formControlName="lastName" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label nzRequired>Введите телефон:</nz-form-label>
+        <nz-form-control nzErrorTip="Телефон обязателен">
+          <input nz-input formControlName="phone" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label nzRequired>Введите email:</nz-form-label>
+        <nz-form-control nzErrorTip="Введите корректный email">
+          <input nz-input type="email" formControlName="email" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label>Введите subscription_end_at:</nz-form-label>
+        <nz-form-control>
+          <input nz-input type="datetime-local" formControlName="subscriptionEndAt" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label>Тренер (только чтение):</nz-form-label>
+        <nz-form-control>
+          <input nz-input formControlName="trainerFullName" readonly />
+        </nz-form-control>
+      </nz-form-item>
+
+      <button nz-button nzType="primary" nzBlock type="submit">Сохранить изменения</button>
+    </form>
+  </div>
+</div>

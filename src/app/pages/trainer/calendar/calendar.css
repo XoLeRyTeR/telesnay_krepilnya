@@ -1,0 +1,57 @@
+.calendar-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.calendar-widget {
+  flex-shrink: 0;
+  width: 678px;
+  overflow: hidden;
+}
+
+.trainings-panel {
+  width: 100%;
+  max-width: 400px;
+  margin-right: 16px;
+  border-radius: 8px;
+  border: 1px solid #d9d9d9;
+  overflow: hidden;
+}
+
+.trainings-header {
+  padding: 8px 0 8px 12px;
+}
+
+.trainings-title {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 1);
+}
+
+.trainings-divider {
+  height: 1px;
+  background-color: #d9d9d9;
+}
+
+.trainings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trainings-empty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 32px 0;
+}
+
+.trainings-empty-text {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.45);
+}
